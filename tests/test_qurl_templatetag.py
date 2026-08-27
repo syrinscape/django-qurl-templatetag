@@ -74,6 +74,18 @@ class QUrlTemplateTagTestCase(TestCase):
 
 class QurlTestCase(TestCase):
 
+    def test_add_accepts_utf8_byte_url(self):
+        result = (
+            Qurl(b'https://syrinscape.com/caf\xc3\xa9?source=home')
+            .add(b'utm_source', b'newsletter')
+            .get()
+        )
+
+        self.assertEqual(
+            result,
+            'https://syrinscape.com/café?source=home&utm_source=newsletter',
+        )
+
     def test_set(self):
         qurl = Qurl('http://sophilabs.com/?a=1')
 
