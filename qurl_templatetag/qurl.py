@@ -1,6 +1,6 @@
 import django
 import six
-from django.utils.encoding import smart_text
+from django.utils.encoding import smart_str
 
 if six.PY3:
     from urllib.parse import urlparse, parse_qsl, urlunparse, urlencode
@@ -24,7 +24,7 @@ class Qurl(object):
     """
 
     def __init__(self, url):
-        self.url = smart_text(url)
+        self.url = smart_str(url)
         self._qsl = parse_qsl(urlparse(self.url).query)
 
     def set(self, name, value):
