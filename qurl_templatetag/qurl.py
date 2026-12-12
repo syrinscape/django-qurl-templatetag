@@ -1,5 +1,5 @@
 import django
-from django.utils import six
+import six
 from django.utils.encoding import smart_text
 
 if six.PY3:
